@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, viewport-fit=cover"
+    />
+    <title>Bài tập | Physics Lab 7.1 – Thử thách thông minh & Thi đấu</title>
+    <meta
+      name="description"
+      content="Hệ thống bài tập Vật lý THPT với chế độ thi đấu, đồng hồ đếm ngược, bảng xếp hạng, giải thích AI."
+    />
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🎯%3C/text%3E%3C/svg%3E"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="baitap.css" />
+  </head>
+  <body>
+    <canvas id="confettiCanvas" aria-hidden="true"></canvas>
+    <canvas id="particleCanvas" aria-hidden="true"></canvas>
+    <div id="loader">
+      <div class="loader-spinner"></div>
+      <div class="loader-text">Tạo phòng thi ảo...</div>
+    </div>
+
+    <header>
+      <div class="container">
+        <nav>
+          <div class="logo">
+            ⚛️ Physics Lab <span class="version">7.1</span>
+          </div>
+          <ul class="nav-links">
+            <li><a href="index.html">Trang chủ</a></li>
+            <li><a href="kienthuc.html">Kiến thức</a></li>
+            <li><a href="baitap.html" class="active">Bài tập</a></li>
+            <li><a href="mophong.html">Mô phỏng</a></li>
+          </ul>
+          <div class="user-widget">
+            <div class="avatar avatar-glow" data-tooltip="Hồ sơ của bạn">
+              👤
+            </div>
+            <span id="userName">Học viên</span>
+            <span class="streak" id="streakBadge">🔥 0 ngày</span>
+            <button
+              class="theme-toggle"
+              id="themeToggle"
+              data-tooltip="Chế độ sáng/tối"
+            >
+              🌙
+            </button>
+          </div>
+          <button class="menu-toggle" id="menuToggle" aria-label="Menu">
+            ☰
+          </button>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <div class="hero-baitap">
+        <div class="container">
+          <div class="hero-badge">🏆 Thử thách trí tuệ</div>
+          <h1>
+            📝 Luyện tập
+            <span class="gradient-text gradient-text-animated">thông minh</span>
+          </h1>
+          <p>
+            Chọn chủ đề, thi đấu với đồng hồ, nhận giải thích chi tiết và leo
+            bảng xếp hạng
+          </p>
+          <div class="quick-stats">
+            <div class="stat-card-mini">
+              <span>📊 Tổng XP</span><strong id="headerXP">0</strong>
+            </div>
+            <div class="stat-card-mini">
+              <span>✅ Bài đã làm</span><strong id="headerDone">0</strong>
+            </div>
+            <div class="stat-card-mini">
+              <span>🏆 Điểm TB</span><strong id="headerAvg">0%</strong>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="container">
+        <div class="topic-selector" id="topicSelector"></div>
+
+        <div class="quiz-panel glass-deep" id="quizPanel">
+          <div class="quiz-header">
+            <div class="quiz-title" id="quizTitle">Động học</div>
+            <div class="quiz-meta">
+              <span>📝 <span id="totalQuestions">0</span> câu</span>
+              <span>⏱️ <span id="timeDisplay">15:00</span></span>
+              <span class="topic-badge" id="topicBadge">Lớp 10</span>
+            </div>
+          </div>
+          <div class="question-nav" id="questionNav"></div>
+          <div id="currentQuestion"></div>
+          <div class="quiz-controls">
+            <button id="prevBtn" class="btn btn-secondary ripple-btn">
+              ◀ Câu trước
+            </button>
+            <button id="nextBtn" class="btn btn-secondary ripple-btn">
+              Câu tiếp ▶
+            </button>
+            <button id="submitQuizBtn" class="btn btn-primary ripple-btn">
+              ✅ Nộp bài & Chấm điểm
+            </button>
+          </div>
+        </div>
+
+        <div id="resultArea" class="result-area" style="display: none"></div>
+
+        <div class="leaderboard-panel">
+          <div class="leaderboard-header">
+            <h3>🏆 Bảng xếp hạng hôm nay</h3>
+            <span class="refresh-leaderboard" id="refreshLeaderboard">🔄</span>
+          </div>
+          <div id="leaderboardList" class="leaderboard-list"></div>
+        </div>
+      </div>
+    </main>
+
+    <footer>
+      <div class="container">
+        <p>© 2026 Physics Lab 7.1 – Bài tập AI & Thi đấu trực tuyến</p>
+      </div>
+    </footer>
+
+    <button class="back-to-top" id="backToTop" aria-label="Lên đầu trang">
+      ↑
+    </button>
+
+    <!-- Modal hướng dẫn -->
+    <div id="instructionModal" class="modal">
+      <div class="modal-content glass-deep">
+        <span class="close-modal">&times;</span>
+        <h2>📌 Hướng dẫn làm bài</h2>
+        <p>✔️ Chọn chủ đề ở thanh phía trên.</p>
+        <p>✔️ Trả lời từng câu bằng cách click vào đáp án.</p>
+        <p>
+          ✔️ Dùng các nút "Câu trước / Câu tiếp" hoặc số thứ tự để di chuyển.
+        </p>
+        <p>
+          ✔️ Khi hoàn thành, nhấn "Nộp bài". Kết quả sẽ hiện ra kèm giải thích.
+        </p>
+        <p>✔️ Điểm XP và bảng xếp hạng được cập nhật ngay lập tức.</p>
+        <button id="closeInstructionBtn" class="mark-read-btn">Đã hiểu</button>
+      </div>
+    </div>
+
+    <script src="baitap.js"></script>
+  </body>
+</html>

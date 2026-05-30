@@ -1,0 +1,557 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, viewport-fit=cover"
+    />
+    <title>Mô phỏng | Physics Lab 7.1 – Phòng thí nghiệm ảo đa chiều</title>
+    <meta
+      name="description"
+      content="10 mô phỏng vật lý tương tác: cơ học, điện từ, sóng & lượng tử. Điều chỉnh thông số, quan sát thời gian thực."
+    />
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E⚛️%3C/text%3E%3C/svg%3E"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="mophong.css" />
+  </head>
+  <body>
+    <canvas id="particleCanvas" aria-hidden="true"></canvas>
+    <div id="loader">
+      <div class="loader-spinner"></div>
+      <div class="loader-text">Kích hoạt phòng thí nghiệm lượng tử...</div>
+    </div>
+
+    <header>
+      <div class="container">
+        <nav>
+          <div class="logo">
+            ⚛️ Physics Lab <span class="version">7.1</span>
+          </div>
+          <ul class="nav-links">
+            <li><a href="index.html">Trang chủ</a></li>
+            <li><a href="kienthuc.html">Kiến thức</a></li>
+            <li><a href="baitap.html">Bài tập</a></li>
+            <li><a href="mophong.html" class="active">Mô phỏng</a></li>
+          </ul>
+          <div class="user-widget">
+            <div class="avatar avatar-glow" data-tooltip="Hồ sơ">👤</div>
+            <span id="userName">Học viên</span>
+            <span class="streak" id="streakBadge">🔥 0 ngày</span>
+            <button
+              class="theme-toggle"
+              id="themeToggle"
+              data-tooltip="Chế độ sáng/tối"
+            >
+              🌙
+            </button>
+          </div>
+          <button class="menu-toggle" id="menuToggle">☰</button>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <div class="hero-sim">
+        <div class="container">
+          <div class="hero-badge">🔬 10+ mô phỏng tương tác</div>
+          <h1>
+            Phòng thí nghiệm
+            <span class="gradient-text gradient-animated">ảo đa chiều</span>
+          </h1>
+          <p>
+            Khám phá cơ học, điện từ, sóng và lượng tử – Điều chỉnh thông số,
+            quan sát hiện tượng tức thì
+          </p>
+        </div>
+      </div>
+
+      <div class="container">
+        <div class="sim-tabs">
+          <button class="sim-tab active" data-tab="mech">⚙️ Cơ học</button>
+          <button class="sim-tab" data-tab="elec">⚡ Điện từ</button>
+          <button class="sim-tab" data-tab="wave">🌊 Sóng & Lượng tử</button>
+        </div>
+
+        <!-- Tab Cơ học -->
+        <div class="sim-tab-pane active" id="tab-mech">
+          <div class="sim-grid">
+            <!-- 1. Con lắc lò xo -->
+            <div class="sim-card glass-deep">
+              <div class="sim-header">
+                <div class="sim-icon">📊</div>
+                <h3>Con lắc lò xo</h3>
+              </div>
+              <canvas
+                id="springCanvas"
+                width="500"
+                height="200"
+                class="sim-canvas"
+              ></canvas>
+              <canvas
+                id="energyCanvas"
+                width="500"
+                height="80"
+                class="sim-canvas small"
+              ></canvas>
+              <div class="controls">
+                <div class="control-group">
+                  <label>m (g)</label
+                  ><input
+                    type="range"
+                    id="massSlider"
+                    min="50"
+                    max="500"
+                    step="10"
+                    value="200"
+                  /><span id="massVal">200</span>
+                </div>
+                <div class="control-group">
+                  <label>k (N/m)</label
+                  ><input
+                    type="range"
+                    id="kSlider"
+                    min="5"
+                    max="50"
+                    step="1"
+                    value="20"
+                  /><span id="kVal">20</span>
+                </div>
+                <div class="control-group">
+                  <label>A (cm)</label
+                  ><input
+                    type="range"
+                    id="ampSlider"
+                    min="2"
+                    max="20"
+                    step="1"
+                    value="10"
+                  /><span id="ampVal">10</span>
+                </div>
+              </div>
+              <div class="info-panel" id="springInfo">
+                T = 0.00 s | W = 0.00 J
+              </div>
+            </div>
+
+            <!-- 2. Con lắc đơn (mới) -->
+            <div class="sim-card glass-deep">
+              <div class="sim-header">
+                <div class="sim-icon">⏱️</div>
+                <h3>Con lắc đơn</h3>
+              </div>
+              <canvas
+                id="pendulumCanvas"
+                width="500"
+                height="200"
+                class="sim-canvas"
+              ></canvas>
+              <div class="controls">
+                <div class="control-group">
+                  <label>l (m)</label
+                  ><input
+                    type="range"
+                    id="lengthSlider"
+                    min="0.5"
+                    max="2.5"
+                    step="0.05"
+                    value="1.0"
+                  /><span id="lengthVal">1.0</span>
+                </div>
+                <div class="control-group">
+                  <label>g (m/s²)</label
+                  ><input
+                    type="range"
+                    id="gSlider"
+                    min="5"
+                    max="15"
+                    step="0.5"
+                    value="9.8"
+                  /><span id="gVal">9.8</span>
+                </div>
+              </div>
+              <div class="info-panel" id="pendulumInfo">
+                T = 2.01 s | f = 0.50 Hz
+              </div>
+            </div>
+
+            <!-- 3. Ném xiên (mới) -->
+            <div class="sim-card glass-deep">
+              <div class="sim-header">
+                <div class="sim-icon">🎯</div>
+                <h3>Ném xiên</h3>
+              </div>
+              <canvas
+                id="projectileCanvas"
+                width="500"
+                height="250"
+                class="sim-canvas"
+              ></canvas>
+              <div class="controls">
+                <div class="control-group">
+                  <label>v₀ (m/s)</label
+                  ><input
+                    type="range"
+                    id="v0Slider"
+                    min="5"
+                    max="40"
+                    step="1"
+                    value="20"
+                  /><span id="v0Val">20</span>
+                </div>
+                <div class="control-group">
+                  <label>Góc α (°)</label
+                  ><input
+                    type="range"
+                    id="angleSlider"
+                    min="0"
+                    max="90"
+                    step="5"
+                    value="45"
+                  /><span id="angleVal">45°</span>
+                </div>
+                <button id="resetProjBtn" class="sim-btn">⟳ Bắn lại</button>
+              </div>
+              <div class="info-panel" id="projectileInfo">
+                Tầm xa L = 0.0 m | Độ cao max H = 0.0 m
+              </div>
+            </div>
+
+            <!-- 4. Chuyển động tròn đều (mới) -->
+            <div class="sim-card glass-deep">
+              <div class="sim-header">
+                <div class="sim-icon">🔄</div>
+                <h3>Chuyển động tròn đều</h3>
+              </div>
+              <canvas
+                id="circularCanvas"
+                width="500"
+                height="250"
+                class="sim-canvas"
+              ></canvas>
+              <div class="controls">
+                <div class="control-group">
+                  <label>v (m/s)</label
+                  ><input
+                    type="range"
+                    id="circVSlider"
+                    min="2"
+                    max="20"
+                    step="1"
+                    value="8"
+                  /><span id="circVVal">8</span>
+                </div>
+                <div class="control-group">
+                  <label>r (m)</label
+                  ><input
+                    type="range"
+                    id="circRSlider"
+                    min="30"
+                    max="120"
+                    step="5"
+                    value="70"
+                  /><span id="circRVal">70</span>
+                </div>
+              </div>
+              <div class="info-panel" id="circularInfo">
+                Tốc độ góc ω = 0.00 rad/s | a<sub>ht</sub> = 0.00 m/s²
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tab Điện từ -->
+        <div class="sim-tab-pane" id="tab-elec">
+          <div class="sim-grid">
+            <!-- 5. Định luật Coulomb -->
+            <div class="sim-card glass-deep">
+              <div class="sim-header">
+                <div class="sim-icon">⚡</div>
+                <h3>Định luật Coulomb</h3>
+              </div>
+              <canvas
+                id="coulombCanvas"
+                width="500"
+                height="250"
+                class="sim-canvas"
+              ></canvas>
+              <div class="controls">
+                <div class="control-group">
+                  <label>q₁ (nC)</label
+                  ><input
+                    type="range"
+                    id="q1Slider"
+                    min="-30"
+                    max="30"
+                    step="1"
+                    value="12"
+                  /><span id="q1Val">+12</span>
+                </div>
+                <div class="control-group">
+                  <label>q₂ (nC)</label
+                  ><input
+                    type="range"
+                    id="q2Slider"
+                    min="-30"
+                    max="30"
+                    step="1"
+                    value="-8"
+                  /><span id="q2Val">-8</span>
+                </div>
+                <div class="control-group">
+                  <label>Khoảng cách</label
+                  ><input
+                    type="range"
+                    id="distSliderC"
+                    min="70"
+                    max="220"
+                    step="5"
+                    value="140"
+                  /><span id="distVal">140</span>
+                </div>
+              </div>
+              <div class="info-panel" id="coulombInfo">
+                Lực tương tác: 0 mN (hút/đẩy)
+              </div>
+            </div>
+
+            <!-- 6. Electron trong điện trường -->
+            <div class="sim-card glass-deep">
+              <div class="sim-header">
+                <div class="sim-icon">📺</div>
+                <h3>Electron trong điện trường</h3>
+              </div>
+              <canvas
+                id="electronCanvas"
+                width="500"
+                height="250"
+                class="sim-canvas"
+              ></canvas>
+              <div class="controls">
+                <div class="control-group">
+                  <label>E (kV/m)</label
+                  ><input
+                    type="range"
+                    id="efieldSlider"
+                    min="0"
+                    max="25"
+                    step="0.5"
+                    value="12"
+                  /><span id="eFieldVal">12</span>
+                </div>
+                <button id="resetElectron" class="sim-btn">⟳ Bắn lại</button>
+              </div>
+              <div class="info-panel" id="electronInfo">
+                Độ lệch: 0 px | Vận tốc: 0.00×10⁶ m/s
+              </div>
+            </div>
+
+            <!-- 7. Cảm ứng điện từ (nam châm rơi) -->
+            <div class="sim-card glass-deep">
+              <div class="sim-header">
+                <div class="sim-icon">🧲</div>
+                <h3>Cảm ứng điện từ</h3>
+              </div>
+              <canvas
+                id="inductionCanvas"
+                width="500"
+                height="280"
+                class="sim-canvas"
+              ></canvas>
+              <div class="controls">
+                <button id="dropMagnet" class="sim-btn">🪄 Thả nam châm</button>
+                <button id="resetMagnet" class="sim-btn">🔄 Đặt lại</button>
+              </div>
+              <div class="info-panel" id="inductionInfo">
+                Φ = 0 Wb | |e| = 0 V
+              </div>
+            </div>
+
+            <!-- 8. Mạch RC (thêm) -->
+            <div class="sim-card glass-deep">
+              <div class="sim-header">
+                <div class="sim-icon">🔋</div>
+                <h3>Mạch RC – Nạp tụ</h3>
+              </div>
+              <canvas
+                id="rcCanvas"
+                width="500"
+                height="200"
+                class="sim-canvas"
+              ></canvas>
+              <div class="controls">
+                <div class="control-group">
+                  <label>R (kΩ)</label
+                  ><input
+                    type="range"
+                    id="rSlider"
+                    min="1"
+                    max="20"
+                    step="1"
+                    value="10"
+                  /><span id="rVal">10</span>
+                </div>
+                <div class="control-group">
+                  <label>C (μF)</label
+                  ><input
+                    type="range"
+                    id="cSlider"
+                    min="10"
+                    max="200"
+                    step="10"
+                    value="100"
+                  /><span id="cVal">100</span>
+                </div>
+                <button id="resetRCBtn" class="sim-btn">🔄 Nạp lại</button>
+              </div>
+              <div class="info-panel" id="rcInfo">
+                τ = 1.00 s | U<sub>C</sub> = 0.00 V
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tab Sóng & Lượng tử -->
+        <div class="sim-tab-pane" id="tab-wave">
+          <div class="sim-grid">
+            <!-- 9. Sóng cơ – giao thoa sóng nước -->
+            <div class="sim-card glass-deep">
+              <div class="sim-header">
+                <div class="sim-icon">🌊</div>
+                <h3>Giao thoa sóng nước</h3>
+              </div>
+              <canvas
+                id="waveCanvas"
+                width="500"
+                height="250"
+                class="sim-canvas"
+              ></canvas>
+              <div class="controls">
+                <div class="control-group">
+                  <label>f (Hz)</label
+                  ><input
+                    type="range"
+                    id="freqSlider"
+                    min="0.5"
+                    max="5"
+                    step="0.1"
+                    value="2"
+                  /><span id="freqVal">2.0</span>
+                </div>
+                <div class="control-group">
+                  <label>Biên độ</label
+                  ><input
+                    type="range"
+                    id="ampWaveSlider"
+                    min="5"
+                    max="25"
+                    step="1"
+                    value="15"
+                  /><span id="ampWaveVal">15</span>
+                </div>
+                <button id="pauseWaveBtn" class="sim-btn">⏸ Tạm dừng</button>
+              </div>
+              <div class="info-panel" id="waveInfo">
+                Bước sóng ≈ 0 px | Lan truyền tròn
+              </div>
+            </div>
+
+            <!-- 10. Hiệu ứng Doppler (mới) -->
+            <div class="sim-card glass-deep">
+              <div class="sim-header">
+                <div class="sim-icon">🔊</div>
+                <h3>Hiệu ứng Doppler</h3>
+              </div>
+              <canvas
+                id="dopplerCanvas"
+                width="500"
+                height="200"
+                class="sim-canvas"
+              ></canvas>
+              <div class="controls">
+                <div class="control-group">
+                  <label>v<sub>nguồn</sub> (m/s)</label
+                  ><input
+                    type="range"
+                    id="sourceSpeedSlider"
+                    min="0"
+                    max="100"
+                    step="5"
+                    value="40"
+                  /><span id="sourceSpeedVal">40</span>
+                </div>
+                <div class="control-group">
+                  <label>f<sub>0</sub> (Hz)</label
+                  ><input
+                    type="range"
+                    id="f0Slider"
+                    min="200"
+                    max="800"
+                    step="10"
+                    value="440"
+                  /><span id="f0Val">440</span>
+                </div>
+              </div>
+              <div class="info-panel" id="dopplerInfo">
+                f' khi lại gần: 0 Hz | f' khi ra xa: 0 Hz
+              </div>
+            </div>
+
+            <!-- 11. Giao thoa ánh sáng (Young) – thêm -->
+            <div class="sim-card glass-deep">
+              <div class="sim-header">
+                <div class="sim-icon">🌈</div>
+                <h3>Giao thoa ánh sáng</h3>
+              </div>
+              <canvas
+                id="youngCanvas"
+                width="500"
+                height="200"
+                class="sim-canvas"
+              ></canvas>
+              <div class="controls">
+                <div class="control-group">
+                  <label>λ (nm)</label
+                  ><input
+                    type="range"
+                    id="lambdaSlider"
+                    min="400"
+                    max="700"
+                    step="10"
+                    value="550"
+                  /><span id="lambdaVal">550</span>
+                </div>
+                <div class="control-group">
+                  <label>Khoảng vân i</label><span id="iVal">0.00 mm</span>
+                </div>
+              </div>
+              <div class="info-panel" id="youngInfo">
+                i = 0.00 mm | Vị trí vân sáng: k.i
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <footer>
+      <div class="container">
+        <p>
+          © 2026 Physics Lab 7.1 – 11 mô phỏng tương tác | Trải nghiệm khoa học
+          đỉnh cao
+        </p>
+      </div>
+    </footer>
+
+    <button class="back-to-top" id="backToTop">↑</button>
+
+    <script src="mophong.js"></script>
+  </body>
+</html>

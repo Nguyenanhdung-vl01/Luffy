@@ -1,0 +1,874 @@
+/* ==================== RESET & BIẾN TOÀN CỤC ==================== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --bg-dark: #02040e;
+  --bg-card: rgba(12, 18, 34, 0.65);
+  --primary: #6366f1;
+  --primary-light: #818cf8;
+  --secondary: #14b8a6;
+  --accent: #f59e0b;
+  --success: #10b981;
+  --danger: #ef4444;
+  --text: #f1f5f9;
+  --text-muted: #94a3b8;
+  --border: rgba(99, 102, 241, 0.3);
+  --radius: 1.25rem;
+  --transition: 0.3s ease;
+  --font-sans: "Inter", "Space Grotesk", sans-serif;
+  --shadow-sm: 0 4px 12px rgba(0, 0, 0, 0.2);
+  --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.3);
+  --glow-primary: 0 0 15px rgba(99, 102, 241, 0.5);
+}
+
+body {
+  font-family: var(--font-sans);
+  background: var(--bg-dark);
+  color: var(--text);
+  line-height: 1.5;
+  overflow-x: hidden;
+  min-height: 100vh;
+}
+
+/* Canvas nền */
+#particleCanvas {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0.4;
+}
+
+.container {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 1.5rem;
+  position: relative;
+  z-index: 10;
+}
+
+/* ==================== HEADER (GIỐNG INDEX) ==================== */
+header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  backdrop-filter: blur(16px);
+  background: rgba(2, 4, 14, 0.7);
+  border-bottom: 1px solid var(--border);
+  transition: var(--transition);
+}
+
+nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 0;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.logo {
+  font-size: 1.6rem;
+  font-weight: 800;
+  background: linear-gradient(
+    135deg,
+    #fff,
+    var(--primary-light),
+    var(--secondary)
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.version {
+  font-size: 0.7rem;
+  background: linear-gradient(135deg, var(--primary), var(--secondary));
+  color: white;
+  padding: 0.2rem 0.6rem;
+  border-radius: 2rem;
+  margin-left: 0.4rem;
+}
+
+.nav-links {
+  display: flex;
+  gap: 0.5rem;
+  list-style: none;
+}
+
+.nav-links a {
+  color: var(--text-muted);
+  text-decoration: none;
+  padding: 0.5rem 1rem;
+  border-radius: 2rem;
+  transition: var(--transition);
+  font-weight: 500;
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+  background: rgba(99, 102, 241, 0.2);
+  color: var(--text);
+}
+
+.user-widget {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  background: rgba(255, 255, 255, 0.05);
+  padding: 0.3rem 1rem;
+  border-radius: 2rem;
+}
+
+.avatar {
+  width: 34px;
+  height: 34px;
+  background: linear-gradient(135deg, var(--primary), var(--secondary));
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: transform 0.2s;
+}
+
+.avatar-glow:hover {
+  box-shadow: 0 0 15px var(--primary);
+  transform: scale(1.05);
+}
+
+.streak {
+  background: rgba(245, 158, 11, 0.15);
+  color: var(--accent);
+  padding: 0.2rem 0.6rem;
+  border-radius: 2rem;
+  font-weight: 600;
+  font-size: 0.8rem;
+}
+
+.theme-toggle,
+.menu-toggle {
+  background: none;
+  border: none;
+  font-size: 1.2rem;
+  cursor: pointer;
+  color: var(--text);
+  transition: transform 0.2s;
+}
+
+.theme-toggle:hover,
+.menu-toggle:hover {
+  transform: scale(1.1);
+}
+
+.menu-toggle {
+  display: none;
+  font-size: 1.8rem;
+}
+
+/* ==================== HERO MÔ PHỎNG ==================== */
+.hero-sim {
+  text-align: center;
+  padding: 2rem 0 1rem;
+}
+
+.hero-badge {
+  display: inline-block;
+  background: linear-gradient(
+    135deg,
+    rgba(99, 102, 241, 0.2),
+    rgba(20, 184, 166, 0.2)
+  );
+  backdrop-filter: blur(8px);
+  padding: 0.3rem 1rem;
+  border-radius: 2rem;
+  font-size: 0.8rem;
+  color: var(--primary-light);
+  margin-bottom: 1rem;
+  border: 1px solid var(--border);
+}
+
+h1 {
+  font-size: 2.5rem;
+  margin-bottom: 0.5rem;
+}
+
+.gradient-text {
+  background: linear-gradient(
+    135deg,
+    var(--primary-light),
+    var(--secondary),
+    var(--accent)
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.gradient-animated {
+  background: linear-gradient(
+    90deg,
+    var(--primary-light),
+    var(--secondary),
+    var(--accent),
+    var(--primary-light)
+  );
+  background-size: 300% auto;
+  animation: gradientShift 4s linear infinite;
+}
+
+@keyframes gradientShift {
+  0% {
+    background-position: 0% center;
+  }
+  100% {
+    background-position: 200% center;
+  }
+}
+
+.hero-sim p {
+  color: var(--text-muted);
+  max-width: 700px;
+  margin: 0 auto;
+}
+
+/* ==================== TABS MÔ PHỎNG ==================== */
+.sim-tabs {
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+  margin: 2rem 0 1.5rem;
+  flex-wrap: wrap;
+}
+
+.sim-tab {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--border);
+  padding: 0.6rem 1.5rem;
+  border-radius: 2rem;
+  cursor: pointer;
+  color: var(--text-muted);
+  transition: var(--transition);
+  font-weight: 500;
+  font-size: 1rem;
+}
+
+.sim-tab.active,
+.sim-tab:hover {
+  background: linear-gradient(135deg, var(--primary), var(--primary-light));
+  color: white;
+  border-color: transparent;
+  box-shadow: var(--glow-primary);
+}
+
+.sim-tab-pane {
+  display: none;
+  animation: fadeInUp 0.4s ease;
+}
+
+.sim-tab-pane.active {
+  display: block;
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ==================== GRID CARD ==================== */
+.sim-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(480px, 1fr));
+  gap: 2rem;
+  margin: 1rem 0 2rem;
+}
+
+@media (max-width: 1000px) {
+  .sim-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ==================== SIM CARD ==================== */
+.sim-card {
+  background: var(--bg-card);
+  backdrop-filter: blur(12px);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1.5rem;
+  transition: var(--transition);
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.sim-card:hover {
+  transform: translateY(-5px);
+  border-color: var(--primary);
+  box-shadow: var(--glow-primary);
+}
+
+.sim-header {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  flex-wrap: wrap;
+  justify-content: space-between;
+}
+
+.sim-icon {
+  font-size: 1.8rem;
+  background: rgba(99, 102, 241, 0.15);
+  width: 48px;
+  height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 1rem;
+}
+
+.sim-card h3 {
+  flex: 1;
+  font-size: 1.3rem;
+  font-weight: 600;
+}
+
+.sim-status {
+  font-size: 0.7rem;
+  background: rgba(16, 185, 129, 0.15);
+  color: var(--success);
+  padding: 0.2rem 0.6rem;
+  border-radius: 2rem;
+}
+
+/* ==================== CANVAS ==================== */
+.sim-canvas {
+  background: #0a0f1f;
+  border-radius: 1rem;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--border);
+  margin: 0.5rem 0;
+}
+
+.sim-canvas.small {
+  height: auto;
+  max-height: 100px;
+}
+
+/* ==================== CONTROLS ==================== */
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 0.5rem;
+}
+
+.control-group {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: rgba(255, 255, 255, 0.05);
+  padding: 0.2rem 0.8rem;
+  border-radius: 2rem;
+  flex-wrap: wrap;
+}
+
+.control-group label {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+.control-group input {
+  width: 120px;
+  cursor: pointer;
+  background: var(--primary);
+  height: 4px;
+  border-radius: 4px;
+  appearance: none;
+}
+
+.control-group input:focus {
+  outline: none;
+}
+
+.control-group input::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: white;
+  cursor: pointer;
+  box-shadow: 0 0 4px rgba(0, 0, 0, 0.3);
+}
+
+.control-group span {
+  font-size: 0.8rem;
+  min-width: 35px;
+  color: var(--primary-light);
+  font-weight: 500;
+}
+
+.sim-btn {
+  background: linear-gradient(135deg, var(--primary), var(--primary-light));
+  border: none;
+  padding: 0.3rem 1rem;
+  border-radius: 2rem;
+  color: white;
+  cursor: pointer;
+  transition: var(--transition);
+  font-weight: 500;
+  font-size: 0.8rem;
+}
+
+.sim-btn:hover {
+  transform: scale(1.02);
+  filter: brightness(1.05);
+  box-shadow: 0 0 8px rgba(99, 102, 241, 0.5);
+}
+
+/* ==================== INFO PANEL ==================== */
+.info-panel {
+  background: rgba(0, 0, 0, 0.3);
+  padding: 0.5rem;
+  border-radius: 0.8rem;
+  text-align: center;
+  font-size: 0.8rem;
+  color: var(--accent);
+  font-family: monospace;
+  border-left: 3px solid var(--primary);
+}
+
+/* ==================== FOOTER ==================== */
+footer {
+  border-top: 1px solid var(--border);
+  padding: 1.5rem 0;
+  text-align: center;
+  color: var(--text-muted);
+  margin-top: 2rem;
+}
+
+/* ==================== BACK TO TOP ==================== */
+.back-to-top {
+  position: fixed;
+  bottom: 1.5rem;
+  right: 1.5rem;
+  background: linear-gradient(135deg, var(--primary), var(--primary-light));
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  opacity: 0;
+  visibility: hidden;
+  transition: var(--transition);
+  border: none;
+  color: white;
+  font-size: 1.4rem;
+  z-index: 99;
+  box-shadow: var(--shadow-sm);
+}
+
+.back-to-top.visible {
+  opacity: 1;
+  visibility: visible;
+}
+
+.back-to-top:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--glow-primary);
+}
+
+/* ==================== LOADER ==================== */
+#loader {
+  position: fixed;
+  inset: 0;
+  background: var(--bg-dark);
+  z-index: 9999;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  transition:
+    opacity 0.5s,
+    visibility 0.5s;
+}
+
+#loader.hidden {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.loader-spinner {
+  width: 50px;
+  height: 50px;
+  border: 3px solid rgba(99, 102, 241, 0.2);
+  border-top: 3px solid var(--primary);
+  border-right: 3px solid var(--secondary);
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+.loader-text {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  letter-spacing: 1px;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+/* ==================== HIỆU ỨNG GLASS DEEP (tăng cường) ==================== */
+.glass-deep {
+  background: rgba(12, 18, 34, 0.4);
+  backdrop-filter: blur(16px) saturate(180%);
+  border: 1px solid rgba(99, 102, 241, 0.2);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+}
+
+/* ==================== RIPPLE HIỆU ỨNG CHO NÚT ==================== */
+.sim-btn,
+.sim-tab {
+  position: relative;
+  overflow: hidden;
+}
+
+.sim-btn:active::after,
+.sim-tab:active::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0;
+  height: 0;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.5);
+  transform: translate(-50%, -50%);
+  animation: rippleEffect 0.4s ease-out;
+}
+
+@keyframes rippleEffect {
+  to {
+    width: 200%;
+    height: 200%;
+    opacity: 0;
+  }
+}
+
+/* ==================== TOOLTIP (data-tooltip) ==================== */
+[data-tooltip] {
+  position: relative;
+  cursor: help;
+}
+
+[data-tooltip]::before {
+  content: attr(data-tooltip);
+  position: absolute;
+  bottom: 120%;
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--bg-dark);
+  color: var(--text);
+  padding: 0.3rem 0.8rem;
+  border-radius: 0.5rem;
+  font-size: 0.7rem;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s;
+  border: 1px solid var(--border);
+  backdrop-filter: blur(8px);
+  z-index: 100;
+}
+
+[data-tooltip]:hover::before {
+  opacity: 1;
+}
+
+/* ==================== CUSTOM SCROLLBAR ==================== */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-dark);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--primary);
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--primary-light);
+}
+
+/* ==================== RESPONSIVE ==================== */
+@media (max-width: 900px) {
+  .sim-tabs {
+    gap: 0.5rem;
+  }
+  .sim-tab {
+    padding: 0.4rem 1rem;
+    font-size: 0.8rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .container {
+    padding: 0 1rem;
+  }
+  .nav-links {
+    display: none;
+  }
+  .menu-toggle {
+    display: block;
+  }
+  .user-widget {
+    display: none;
+  }
+  .hero-sim {
+    padding: 1.5rem 0;
+  }
+  h1 {
+    font-size: 2rem;
+  }
+  .sim-grid {
+    gap: 1rem;
+  }
+  .sim-card {
+    padding: 1rem;
+  }
+  .control-group {
+    padding: 0.1rem 0.5rem;
+  }
+  .control-group input {
+    width: 80px;
+  }
+  .controls {
+    gap: 0.5rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .hero-badge {
+    font-size: 0.7rem;
+  }
+  h1 {
+    font-size: 1.6rem;
+  }
+  .sim-header h3 {
+    font-size: 1rem;
+  }
+  .sim-icon {
+    width: 36px;
+    height: 36px;
+    font-size: 1.2rem;
+  }
+  .control-group label {
+    font-size: 0.7rem;
+  }
+  .control-group span {
+    font-size: 0.7rem;
+    min-width: 30px;
+  }
+  .sim-btn {
+    padding: 0.2rem 0.7rem;
+    font-size: 0.7rem;
+  }
+  .info-panel {
+    font-size: 0.7rem;
+  }
+}
+
+/* ==================== NAV LINKS MOBILE ==================== */
+.nav-links.show {
+  display: flex;
+  flex-direction: column;
+  position: absolute;
+  top: 65px;
+  left: 0;
+  right: 0;
+  background: var(--bg-dark);
+  backdrop-filter: blur(20px);
+  padding: 1rem;
+  border-bottom: 1px solid var(--border);
+  z-index: 100;
+}
+
+@media (min-width: 769px) {
+  .nav-links.show {
+    display: flex;
+    flex-direction: row;
+    position: static;
+    background: none;
+    padding: 0;
+    border: none;
+  }
+}
+
+/* ==================== LIGHT MODE ==================== */
+body.light-mode {
+  --bg-dark: #f0f4fe;
+  --bg-card: rgba(255, 255, 255, 0.7);
+  --text: #0f172a;
+  --text-muted: #334155;
+  --border: rgba(99, 102, 241, 0.2);
+}
+
+body.light-mode .sim-card {
+  background: rgba(255, 255, 255, 0.8);
+}
+
+body.light-mode .sim-canvas {
+  background: #ffffff;
+  border-color: #ddd;
+}
+
+body.light-mode .control-group {
+  background: rgba(0, 0, 0, 0.05);
+}
+
+body.light-mode .info-panel {
+  background: rgba(0, 0, 0, 0.05);
+}
+
+body.light-mode .sim-tab {
+  background: rgba(0, 0, 0, 0.03);
+}
+
+body.light-mode .sim-tab.active,
+body.light-mode .sim-tab:hover {
+  background: var(--primary);
+  color: white;
+}
+
+body.light-mode .glass-deep {
+  background: rgba(255, 255, 255, 0.6);
+}
+
+/* ==================== HIỆU ỨNG CHO CARD KHI HOVER ==================== */
+.sim-card {
+  transition: all 0.3s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+}
+
+.sim-card:hover .sim-icon {
+  transform: scale(1.1);
+  transition: transform 0.2s;
+}
+
+/* ==================== HIỆU ỨNG FOCUS CHO INPUT RANGE ==================== */
+.control-group input:focus {
+  outline: none;
+  box-shadow: 0 0 0 2px var(--primary-light);
+}
+
+/* ==================== HIỆU ỨNG LOADING SMOOTH ==================== */
+.sim-canvas {
+  transition: all 0.2s;
+}
+
+/* ==================== HIỆU ỨNG BUTTON RESET ==================== */
+.sim-btn:active {
+  transform: scale(0.96);
+}
+
+/* ==================== HIỆU ỨNG CHO TAB ACTIVE ==================== */
+.sim-tab {
+  transition: all 0.2s;
+}
+
+/* ==================== ĐẢM BẢO CANVAS KHÔNG BỊ VƯỢT KHUNG ==================== */
+.sim-canvas {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* ==================== HIỆU ỨNG CHO STATUS ==================== */
+.sim-status {
+  transition: all 0.2s;
+}
+
+/* ==================== TĂNG CƯỜNG HIỂN THỊ INFO ==================== */
+.info-panel {
+  word-break: break-word;
+}
+
+/* ==================== RESPONSIVE NHỎ HƠN NỮA ==================== */
+@media (max-width: 360px) {
+  .sim-card {
+    padding: 0.8rem;
+  }
+  .controls {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .control-group {
+    justify-content: space-between;
+  }
+  .control-group input {
+    width: 100%;
+  }
+}
+
+/* ==================== HỖ TRỢ MODAL (NẾU CÓ) ==================== */
+.modal {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.85);
+  backdrop-filter: blur(12px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1100;
+  visibility: hidden;
+  opacity: 0;
+  transition: 0.2s;
+}
+
+.modal.active {
+  visibility: visible;
+  opacity: 1;
+}
+
+.modal-content {
+  background: var(--bg-dark);
+  max-width: 500px;
+  width: 90%;
+  padding: 2rem;
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  position: relative;
+  text-align: center;
+}
+
+.close-modal {
+  position: absolute;
+  top: 0.8rem;
+  right: 1rem;
+  font-size: 1.8rem;
+  cursor: pointer;
+  color: var(--text-muted);
+}
